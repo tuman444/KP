@@ -22,10 +22,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <!-- при каждом вводе символа перезагружаем список -->
             <TextBox x:Name="SearchBox" Width="280" Height="35" Margin="0,0,12,0" 
                      VerticalContentAlignment="Center" ToolTip="Поиск по названию" TextChanged="Filter_Changed"/>
-            <!-- что показывать в списке и что считать значением -->
             <ComboBox x:Name="GenreCombo" Width="200" Height="35"
                       VerticalContentAlignment="Center"
                       DisplayMemberPath="name" SelectedValuePath="id"

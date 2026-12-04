@@ -23,7 +23,6 @@ namespace OnlineCinema.Pages
     /// </summary>
     public partial class DiagrammPage : Page
     {
-        // Chart — это элемент Windows Forms. В WPF его показывают через WindowsFormsHost.
         private readonly Chart _chart = new Chart();
         private bool _ready;
 
@@ -31,7 +30,7 @@ namespace OnlineCinema.Pages
         {
             InitializeComponent();
 
-            // ---- настраиваем диаграмму ----
+            //  настраиваем диаграмму 
             _chart.ChartAreas.Add(new ChartArea("Main"));
             _chart.Series.Add(new Series("Данные") { IsValueShownAsLabel = true });
             _chart.Legends.Add(new Legend("Legend"));
@@ -39,7 +38,7 @@ namespace OnlineCinema.Pages
             // Host создаём в коде: так не нужны ссылки в XAML и не бывает проблем дизайнера
             ChartContainer.Children.Add(new WindowsFormsHost { Child = _chart });
 
-            // ---- заполняем выпадающие списки ----
+            //  заполняем выпадающие списки 
             CmbMetric.ItemsSource = new[]
             {
                 "Фильмов в каждом жанре",
@@ -47,8 +46,6 @@ namespace OnlineCinema.Pages
                 "Просмотры пользователя по жанрам"
             };
 
-            // Не все типы SeriesChartType подходят для простых данных (например, Stock или
-            // Candlestick требуют по 4 значения и вызовут ошибку), поэтому даём проверенный список.
             CmbDiagram.ItemsSource = new List<KeyValuePair<string, SeriesChartType>>
             {
                 new KeyValuePair<string, SeriesChartType>("Столбчатая", SeriesChartType.Column),
@@ -121,7 +118,7 @@ namespace OnlineCinema.Pages
                     }
             }
 
-            // ---- перерисовываем ----
+            //  перерисовываем 
             Series series = _chart.Series[0];
             series.ChartType = chosen.Value;
             series.Points.Clear();
@@ -132,7 +129,7 @@ namespace OnlineCinema.Pages
             _chart.Titles.Add(data.Count == 0 && metric != 2 ? title + " (нет данных)" : title);
         }
 
-        // ===================== Выгрузка =====================
+        // Выгрузка
         private void ButtonWord_Click(object sender, RoutedEventArgs e) => Export(ReportExporter.ExportToWord);
         private void ButtonExcel_Click(object sender, RoutedEventArgs e) => Export(ReportExporter.ExportToExcel);
 
@@ -140,7 +137,7 @@ namespace OnlineCinema.Pages
         {
             try
             {
-                Mouse.OverrideCursor = Cursors.Wait;   // курсор "ожидание"
+                Mouse.OverrideCursor = Cursors.Wait;   // курсор ожидание
                 string path = exporter();
                 Mouse.OverrideCursor = null;
 

@@ -51,7 +51,7 @@ namespace OnlineCinema.Pages
             {
                 using (var db = new OnlineCinemaDBEntities())
                 {
-                    // CurrentUser.Id запомнили при входе. Include подгружает роль и предпочтения.
+                    // CurrentUser.Id запомнили при входе. 
                     var user = db.Users
                                  .Include(u => u.roles)
                                  .Include(u => u.genres)
@@ -71,7 +71,7 @@ namespace OnlineCinema.Pages
                     TxtRole.Text = user.roles.name;
                     TxtRegDate.Text = user.registration_date.ToString("dd.MM.yyyy");
 
-                    // Заполняем списки и ОТМЕЧАЕМ то, что пользователь выбрал раньше
+                    // Заполняем списки и отмечаем то, что пользователь выбрал раньше
                     var allGenres = db.genres.OrderBy(g => g.name).ToList();
                     ListGenres.ItemsSource = allGenres;
                     var myGenreIds = user.genres.Select(g => g.id).ToList();
@@ -97,7 +97,7 @@ namespace OnlineCinema.Pages
         private static void Warn(string text) =>
             MessageBox.Show(text, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
 
-        // ===================== Сохранение изменений =====================
+        // Сохранение изменений 
         private void ButtonSave_Click(object sender, RoutedEventArgs e)
         {
             string name = TxtName.Text.Trim();
@@ -121,7 +121,6 @@ namespace OnlineCinema.Pages
             {
                 using (var db = new OnlineCinemaDBEntities())
                 {
-                    // Email уникален среди ДРУГИХ пользователей (свой оставить можно)
                     if (db.Users.Any(u => u.email == email && u.id != CurrentUser.Id))
                     { Warn("Этот email уже занят другим пользователем"); return; }
 
@@ -133,7 +132,7 @@ namespace OnlineCinema.Pages
                     user.full_name = name;
                     user.email = email;
                     user.birth_date = birth;
-                    // Роль (role_id) НЕ меняем: пользователь не должен сам себе давать права админа
+                    // Роль (role_id) не меняем: пользователь не должен сам себе давать права админа
 
                     user.genres.Clear();
                     foreach (var genre in db.genres.Where(x => genreIds.Contains(x.id)))
@@ -154,7 +153,7 @@ namespace OnlineCinema.Pages
                 return;
             }
 
-            // Обновляем "текущего пользователя": имя на кнопке в шапке поменяется само
+            // Обновляем текущего пользователя имя на кнопке в шапке поменяется само
             CurrentUser.Login(CurrentUser.Id, name, email, CurrentUser.RoleName);
 
             MessageBox.Show("Изменения сохранены.", "Успех",

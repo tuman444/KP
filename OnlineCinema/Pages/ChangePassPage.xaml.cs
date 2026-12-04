@@ -51,9 +51,7 @@ namespace OnlineCinema.Pages
 
             using (var db = new OnlineCinemaDBEntities())
             {
-                // 2. Проверяем, что email и текущий пароль верные
-                //    (контекст ОТСЛЕЖИВАЕТ найденный объект, поэтому после изменения
-                //     свойства достаточно SaveChanges() — без отдельного UPDATE)
+                // Проверяем, что email и текущий пароль верные
                 var user = db.Users.FirstOrDefault(u => u.email == email && u.password_hash == oldHash);
                 if (user == null)
                 {
@@ -61,7 +59,7 @@ namespace OnlineCinema.Pages
                     return;
                 }
 
-                // 3. Проверки нового пароля
+                // Проверки нового пароля
                 string error = PasswordValidator.Validate(newPass);
                 if (error != null) { Warn(error); return; }
 
@@ -76,7 +74,7 @@ namespace OnlineCinema.Pages
                     return;
                 }
 
-                // 4. Сохраняем ХЕШ нового пароля
+                // Сохраняем ХЕШ нового пароля
                 user.password_hash = PasswordHelper.GetHash(newPass);
                 db.SaveChanges();
             }
@@ -88,7 +86,7 @@ namespace OnlineCinema.Pages
 
         private void ButtonBack_Click(object sender, RoutedEventArgs e) => GoBack();
 
-        // Вернуться туда, откуда пришли: в профиль (если вошли) или на страницу входа
+        // Вернуться туда, откуда пришли, в профиль или на страницу входа
         private void GoBack()
         {
             if (CurrentUser.IsLoggedIn)
