@@ -37,5 +37,6 @@ namespace OnlineCinema
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Users> Users { get; set; }
         public virtual DbSet<watch_history> watch_history { get; set; }
+        public virtual DbSet<watch_status> watch_status { get; set; }
     }
 }

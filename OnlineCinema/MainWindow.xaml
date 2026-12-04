@@ -8,9 +8,9 @@
         Title="Онлайн-кинотеатр" Height="700" Width="1250"
         MinHeight="600" MinWidth="900"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource BackgroundBrash}"
+        Background="{DynamicResource BackgroundBrush}"
         TextElement.Foreground="{DynamicResource TextBrush}"
-        FontFamily="Open Sans, Segou UI"
+        FontFamily="Open Sans, Segoe UI"
         Closing="Window_Closing">
     <Grid>
         <Grid.RowDefinitions>
@@ -28,26 +28,26 @@
 
             <!-- Шапка -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="BackBuuton" Content="❮" MinWidth="45" Visibility="Collapsed" ToolTip="Назад" Click="BackButton_Click"/>
-                <Button Content="Кинотеатр" ToolTip="На главную" Click="NavHome_Click"/>
+                <Button x:Name="BackButton" Style="{DynamicResource NavButton}" Content="❮" MinWidth="45" Visibility="Collapsed" ToolTip="Назад" Click="BackButton_Click"/>
+                <Button Style="{DynamicResource NavButton}" FontWeight="Bold" Content="Кинотеатр" ToolTip="На главную" Click="NavHome_Click"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal"
                         HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Content="Каталог" ToolTip="Все фильмы" Click="NavHome_Click" />
-                <Button Content="Избранное" ToolTip="Избранные фильмы" Click="NavFavorites_Click" />
-                <Button Content="История" ToolTip="История просмотров" Click="NavHistory_Click" />
-                <Button Content="Рекомендации" ToolTip="Подобрано для вас" Click="NavRecommendations_Click" />
+                <Button Style="{DynamicResource NavButton}" Content="Каталог" ToolTip="Все фильмы" Click="NavHome_Click" />
+                <Button Style="{DynamicResource NavButton}" Content="Избранное" ToolTip="Избранные фильмы" Click="NavFavorites_Click" />
+                <Button Style="{DynamicResource NavButton}" Content="История" ToolTip="История просмотров" Click="NavHistory_Click" />
+                <Button Style="{DynamicResource NavButton}" Content="Рекомендации" ToolTip="Подобрано для вас" Click="NavRecommendations_Click" />
             </StackPanel>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="ThemeButton" Content="🌙" Width="45" ToolTip="Сменить тему" Click="ThemeButton_Click"/>
+                <Button x:Name="ThemeButton" Style="{DynamicResource NavButton}" Content="🌙" Width="45" ToolTip="Сменить тему" Click="ThemeButton_Click"/>
                 <Button x:Name="AuthButton" Content="Войти" ToolTip="Вход/Личный кабинет" Click="AuthButton_Click"/>
             </StackPanel>
         </Grid>
 
         <!-- Контент -->
-        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="{DynamicResource BackgroundBrash}"/>
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="{DynamicResource BackgroundBrush}"/>
 
 
         <!--Нижняя панель-->

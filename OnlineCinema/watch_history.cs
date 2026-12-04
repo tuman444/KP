@@ -19,11 +19,12 @@ namespace OnlineCinema
         public int movie_id { get; set; }
         public int progress_seconds { get; set; }
         public int progress_percent { get; set; }
-        public string status { get; set; }
+        public int statusId { get; set; }
         public System.DateTime first_watched_at { get; set; }
         public System.DateTime last_watched_at { get; set; }
     
         public virtual movies movies { get; set; }
         public virtual Users Users { get; set; }
+        public virtual watch_status watch_status { get; set; }
     }
 }

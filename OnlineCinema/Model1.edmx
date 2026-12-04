@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище OnlineCinemaDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище OnlineCinemaDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="favorites">
           <Key>
             <PropertyRef Name="id" />
@@ -144,9 +144,16 @@
           <Property Name="movie_id" Type="int" Nullable="false" />
           <Property Name="progress_seconds" Type="int" Nullable="false" />
           <Property Name="progress_percent" Type="int" Nullable="false" />
-          <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="statusId" Type="int" Nullable="false" />
           <Property Name="first_watched_at" Type="datetime" Nullable="false" />
           <Property Name="last_watched_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="watch_status">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <Association Name="FK_favorites_movie">
           <End Role="movies" Type="Self.movies" Multiplicity="1">
@@ -408,6 +415,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_watch_history_watch_status">
+          <End Role="watch_status" Type="Self.watch_status" Multiplicity="1" />
+          <End Role="watch_history" Type="Self.watch_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="watch_status">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="watch_history">
+              <PropertyRef Name="statusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище OnlineCinemaDBModelContainer">
           <EntitySet Name="favorites" EntityType="Self.favorites" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="genres" EntityType="Self.genres" Schema="dbo" store:Type="Tables" />
@@ -424,6 +443,7 @@
           <EntitySet Name="user_person_preferences" EntityType="Self.user_person_preferences" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="watch_history" EntityType="Self.watch_history" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="watch_status" EntityType="Self.watch_status" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_favorites_movie" Association="Self.FK_favorites_movie">
             <End Role="movies" EntitySet="movies" />
             <End Role="favorites" EntitySet="favorites" />
@@ -500,8 +520,13 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="watch_history" EntitySet="watch_history" />
           </AssociationSet>
+          <AssociationSet Name="FK_watch_history_watch_status" Association="Self.FK_watch_history_watch_status">
+            <End Role="watch_status" EntitySet="watch_status" />
+            <End Role="watch_history" EntitySet="watch_history" />
+          </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="OnlineCinemaDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -650,11 +675,20 @@
           <Property Name="movie_id" Type="Int32" Nullable="false" />
           <Property Name="progress_seconds" Type="Int32" Nullable="false" />
           <Property Name="progress_percent" Type="Int32" Nullable="false" />
-          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="statusId" Type="Int32" Nullable="false" />
           <Property Name="first_watched_at" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="last_watched_at" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="movies" Relationship="Self.FK_watch_history_movie" FromRole="watch_history" ToRole="movies" />
           <NavigationProperty Name="Users" Relationship="Self.FK_watch_history_user" FromRole="watch_history" ToRole="Users" />
+          <NavigationProperty Name="watch_status" Relationship="Self.FK_watch_history_watch_status" FromRole="watch_history" ToRole="watch_status" />
+        </EntityType>
+        <EntityType Name="watch_status">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="watch_history" Relationship="Self.FK_watch_history_watch_status" FromRole="watch_status" ToRole="watch_history" />
         </EntityType>
         <Association Name="FK_favorites_movie">
           <End Role="movies" Type="Self.movies" Multiplicity="1">
@@ -832,6 +866,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_watch_history_watch_status">
+          <End Role="watch_status" Type="Self.watch_status" Multiplicity="1" />
+          <End Role="watch_history" Type="Self.watch_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="watch_status">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="watch_history">
+              <PropertyRef Name="statusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="movie_genres">
           <End Role="genres" Type="Self.genres" Multiplicity="*" />
           <End Role="movies" Type="Self.movies" Multiplicity="*" />
@@ -857,6 +903,7 @@
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="Users" EntityType="Self.Users" />
           <EntitySet Name="watch_history" EntityType="Self.watch_history" />
+          <EntitySet Name="watch_status" EntityType="Self.watch_status" />
           <AssociationSet Name="FK_favorites_movie" Association="Self.FK_favorites_movie">
             <End Role="movies" EntitySet="movies" />
             <End Role="favorites" EntitySet="favorites" />
@@ -907,6 +954,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_watch_history_user" Association="Self.FK_watch_history_user">
             <End Role="Users" EntitySet="Users" />
+            <End Role="watch_history" EntitySet="watch_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_watch_history_watch_status" Association="Self.FK_watch_history_watch_status">
+            <End Role="watch_status" EntitySet="watch_status" />
             <End Role="watch_history" EntitySet="watch_history" />
           </AssociationSet>
           <AssociationSet Name="movie_genres" Association="Self.movie_genres">
@@ -1051,9 +1102,17 @@
                 <ScalarProperty Name="movie_id" ColumnName="movie_id" />
                 <ScalarProperty Name="progress_seconds" ColumnName="progress_seconds" />
                 <ScalarProperty Name="progress_percent" ColumnName="progress_percent" />
-                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="statusId" ColumnName="statusId" />
                 <ScalarProperty Name="first_watched_at" ColumnName="first_watched_at" />
                 <ScalarProperty Name="last_watched_at" ColumnName="last_watched_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="watch_status">
+            <EntityTypeMapping TypeName="OnlineCinemaDBModel.watch_status">
+              <MappingFragment StoreEntitySet="watch_status">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

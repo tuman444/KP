@@ -35,7 +35,7 @@ namespace OnlineCinema
             UpdateAuthButton();
 
             // кнопка назад появляется только когда есть история переходов
-            MainFrame.Navigated += (s, e) => BackBuuton.Visibility = MainFrame.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
+            MainFrame.Navigated += (s, e) => BackButton.Visibility = MainFrame.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
             StartClock();
             MainFrame.Navigate(new Pages.HomePage());
         }
@@ -43,17 +43,16 @@ namespace OnlineCinema
         // часы в нижней панели
         private void StartClock()
         {
-            var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1)};
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             timer.Tick += (s, e) => DateTimeNow.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
             timer.Start();
             DateTimeNow.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
         }
 
-        // подтверждение закрытия
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             var answer = MessageBox.Show("Закрыть приложение?", "Выход", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if(answer == MessageBoxResult.No)
+            if (answer == MessageBoxResult.No)
             {
                 e.Cancel = true;
             }
@@ -77,7 +76,7 @@ namespace OnlineCinema
 
             var merged = Application.Current.Resources.MergedDictionaries;
 
-            
+
             var oldTheme = merged.FirstOrDefault(d => d.Source != null &&
                                                      d.Source.OriginalString.Contains("Dictionary"));
             if (oldTheme != null) merged.Remove(oldTheme);
@@ -113,8 +112,8 @@ namespace OnlineCinema
         // раздел только для вошедших пользователей
         private bool RequireLogin()
         {
-            if (CurrentUser.IsLoggedIn) return true; 
-            MessageBox.Show("Этот раздел доступен только для авторизованных пользователей пользователей", "Требуется вход", 
+            if (CurrentUser.IsLoggedIn) return true;
+            MessageBox.Show("Этот раздел доступен только для авторизованных пользователей пользователей", "Требуется вход",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             MainFrame.Navigate(new Pages.AuthPage());
             return false;
