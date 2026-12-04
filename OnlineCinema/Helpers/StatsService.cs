@@ -78,6 +78,23 @@ namespace OnlineCinema.Helpers
             }
         }
 
+        /// <summary>График 4: сколько оценок поставил каждый пользователь (по оси X имена пользователей).</summary>
+        public static List<KeyValuePair<string, double>> RatingsPerUser()
+        {
+            using (var db = new OnlineCinemaDBEntities())
+            {
+                var allUsers = db.Users.OrderBy(u => u.full_name).ToList();
+                var counts = db.ratings.GroupBy(r => r.user_id)
+                                       .Select(g => new { UserId = g.Key, Count = g.Count() })
+                                       .ToList();
+
+                return allUsers.Select(u => new KeyValuePair<string, double>(
+                                   u.full_name,
+                                   counts.FirstOrDefault(c => c.UserId == u.id)?.Count ?? 0))
+                               .ToList();
+            }
+        }
+
         /// <summary>Отчёт по каждому пользователю (для Word и Excel).</summary>
         public static List<UserReport> BuildUserReports()
         {

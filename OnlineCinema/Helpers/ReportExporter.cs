@@ -23,7 +23,7 @@ namespace OnlineCinema.Helpers
             return Path.Combine(folder, $"{prefix}_{DateTime.Now:yyyyMMdd_HHmmss}.{extension}");
         }
 
-        // ============================== WORD ==============================
+        //  WORD
         public static string ExportToWord()
         {
             var reports = StatsService.BuildUserReports();

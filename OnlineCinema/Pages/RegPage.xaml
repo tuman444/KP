@@ -6,23 +6,24 @@
       xmlns:local="clr-namespace:OnlineCinema.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Регистрации"
-      Background="{DynamicResource BackgroundBrash}"
+      Title="Регистрация"
+      Background="{DynamicResource BackgroundBrush}"
+      TextElement.Foreground="{DynamicResource TextBrush}"
       Loaded="Page_Loaded">
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Border Width="460" Margin="0,20" Padding="28" CornerRadius="10"
                     HorizontalAlignment="Center" Background="{DynamicResource HeaderBrush}">
             <StackPanel>
                 <TextBlock Text="Регистрация" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" 
                            HorizontalAlignment="Center"/>
                 <TextBlock Text="ФИО"/>
-                <TextBox x:Name="txtName" Height="35" VerticalContentAlignment="Center" Margin="0,4,0,12" ToolTip="Введите ФИО"/>
+                <TextBox x:Name="txtName" Style="{DynamicResource PlaceholderBox}" Tag="Иванов Иван Иванович" Height="35" VerticalContentAlignment="Center" Margin="0,4,0,12" ToolTip="Введите ФИО"/>
 
                 <TextBlock Text="Email"/>
-                <TextBox x:Name="txtEmail" Height="35" VerticalContentAlignment="Center" Margin="0,4,0,12" ToolTip="Введите Email"/>
+                <TextBox x:Name="txtEmail" Style="{DynamicResource PlaceholderBox}" Tag="name@mail.ru" Height="35" VerticalContentAlignment="Center" Margin="0,4,0,12" ToolTip="Введите Email"/>
 
-                <TextBlock Text="Пароль (Не менее 6 символов)"/>
+                <TextBlock Text="Пароль (от 6 символов, латиница и цифры)"/>
                 <PasswordBox x:Name="firstPass"  Height="35" VerticalContentAlignment="Center" Margin="0,4,0,12" ToolTip="Введите пароль"/>
 
                 <TextBlock Text="Подтвердите пароль"/>
@@ -35,10 +36,10 @@
                 <ComboBox x:Name="ComboRole" Height="35" Margin="0,4,0,12" VerticalContentAlignment="Center" 
                           DisplayMemberPath="name" SelectedValuePath="id"/>
 
-                <TextBlock Text="Любимые жанры (Ctrl, чтобы выбрать несколько"/>
+                <TextBlock Text="Любимые жанры (Ctrl, чтобы выбрать несколько)"/>
                 <ListBox x:Name="ListGenres" Height="110" Margin="0,4,0,12" SelectionMode="Multiple" DisplayMemberPath="name"/>
 
-                <TextBlock Text="Любимые актеры (Ctrl, чтобы выбрать несколько"/>
+                <TextBlock Text="Любимые актёры и режиссёры (Ctrl, чтобы выбрать несколько)"/>
                 <ListBox x:Name="ListPersons" Height="110" Margin="0,4,0,20" SelectionMode="Multiple" DisplayMemberPath="full_name"/>
 
                 <Button x:Name="RegisterClick" Content="Зарегистрироваться" Margin="0,0,0,8" Click="ButtonRegister_Click" IsDefault="True"/>
@@ -46,5 +47,4 @@
             </StackPanel>
         </Border>
     </ScrollViewer>
-    
 </Page>

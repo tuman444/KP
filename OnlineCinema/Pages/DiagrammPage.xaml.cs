@@ -32,6 +32,9 @@ namespace OnlineCinema.Pages
 
             //  настраиваем диаграмму 
             _chart.ChartAreas.Add(new ChartArea("Main"));
+            // Interval = 1: показывать ВСЕ подписи по оси X (иначе диаграмма сама пропускает «лишние» имена)
+            _chart.ChartAreas[0].AxisX.Interval = 1;
+            _chart.ChartAreas[0].AxisX.LabelStyle.Angle = -30;
             _chart.Series.Add(new Series("Данные") { IsValueShownAsLabel = true });
             _chart.Legends.Add(new Legend("Legend"));
 
@@ -43,7 +46,8 @@ namespace OnlineCinema.Pages
             {
                 "Фильмов в каждом жанре",
                 "Средняя оценка фильмов",
-                "Просмотры пользователя по жанрам"
+                "Просмотры пользователя по жанрам",
+                "Оценки по пользователям"
             };
 
             CmbDiagram.ItemsSource = new List<KeyValuePair<string, SeriesChartType>>
@@ -116,6 +120,10 @@ namespace OnlineCinema.Pages
                         }
                         break;
                     }
+                case 3:
+                    title = "Сколько оценок поставил каждый пользователь";
+                    data = StatsService.RatingsPerUser();
+                    break;
             }
 
             //  перерисовываем 
@@ -124,6 +132,9 @@ namespace OnlineCinema.Pages
             series.Points.Clear();
             foreach (var kv in data)
                 series.Points.AddXY(kv.Key, kv.Value);
+
+            // Легенда нужна только круговым диаграммам: там по ней видно, какой сектор чему соответствует
+            _chart.Legends[0].Enabled = chosen.Value == SeriesChartType.Pie || chosen.Value == SeriesChartType.Doughnut;
 
             _chart.Titles.Clear();
             _chart.Titles.Add(data.Count == 0 && metric != 2 ? title + " (нет данных)" : title);

@@ -6,9 +6,10 @@
       xmlns:local="clr-namespace:OnlineCinema.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="900"
-      Title="Графики и отчеты"
+      Title="Графики и отчёты"
       Loaded="Page_Loaded"
-      Background="{DynamicResource BackgroundBrush}">
+      Background="{DynamicResource BackgroundBrush}"
+      TextElement.Foreground="{DynamicResource TextBrush}">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -17,20 +18,20 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Графики и отчеты" FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock Text="Графики и отчёты" FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
 
         <WrapPanel Grid.Row="1" Margin="0,0,0,8">
-            <TextBlock Text="Показатель" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <ComboBox x:Name="CmbMetric" Width="170" Height="35" Margin="0,0,16,0" VerticalContentAlignment="Center"
+            <TextBlock Text="Показатель:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="CmbMetric" Width="300" Margin="0,0,16,0"
                       ToolTip="Выберите фильтр" SelectionChanged="Param_Changed"/>
 
-            <TextBlock Text="Пользователь" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <ComboBox x:Name="CmbUser" Width="170" Height="35" VerticalContentAlignment="Center"
+            <TextBlock Text="Пользователь:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="CmbUser" Width="300" Margin="0,0,16,0"
                       IsEnabled="False" ToolTip="Нужен для показателя просмотры пользователя" DisplayMemberPath="full_name"
                       SelectionChanged="Param_Changed"/>
 
             <TextBlock Text="Тип диаграммы:" VerticalAlignment="Center" Margin="0,0,6,0" />
-            <ComboBox x:Name="CmbDiagram" Width="170" Height="35" Margin="0,0,16,0"
+            <ComboBox x:Name="CmbDiagram" Width="190" Margin="0,0,16,0"
                       DisplayMemberPath="Key" VerticalContentAlignment="Center"
                       ToolTip="Вид диаграммы" SelectionChanged="Param_Changed" />
 

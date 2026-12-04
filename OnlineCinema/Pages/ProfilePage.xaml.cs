@@ -1,7 +1,6 @@
 ﻿using OnlineCinema.Helpers;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -15,7 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using static OnlineCinema.Helpers.PasswordHelper;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace OnlineCinema.Pages
 {
@@ -44,7 +43,7 @@ namespace OnlineCinema.Pages
             LoadProfile();
         }
 
-        /// <summary>Читает из БД данные ТЕКУЩЕГО авторизованного пользователя и показывает их.</summary>
+        /// <summary>Читает из БД данные текущего авторизованного пользователя и показывает их.</summary>
         private void LoadProfile()
         {
             try
@@ -173,9 +172,12 @@ namespace OnlineCinema.Pages
             NavigationService?.Navigate(new HomePage());
         }
 
-        // Администратор 
-        // Кнопки скрыты у обычного пользователя, но роль проверяем и в коде:
-        // защита не должна держаться только на скрытии элементов.
+
+        private void ButtonUsers_Click(object sender, RoutedEventArgs e)
+        {
+            if (!CurrentUser.IsAdmin) return;
+            NavigationService?.Navigate(new UsersPage());
+        }
 
         private void ButtonCharts_Click(object sender, RoutedEventArgs e)
         {

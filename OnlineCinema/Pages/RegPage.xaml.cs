@@ -29,7 +29,7 @@ namespace OnlineCinema.Pages
                 ComboRole.ItemsSource = rolelist;
                 ComboRole.SelectedItem = rolelist.FirstOrDefault(r => r.name == "Пользователь") ?? rolelist.FirstOrDefault();
 
-                ListGenres.ItemsSource  = db.genres.OrderBy(g => g.name).ToList();
+                ListGenres.ItemsSource = db.genres.OrderBy(g => g.name).ToList();
                 ListPersons.ItemsSource = db.persons.OrderBy(p => p.full_name).ToList();
             }
         }
@@ -43,7 +43,7 @@ namespace OnlineCinema.Pages
             string pass1 = firstPass.Password;
             string pass2 = secondPass.Password;
 
-            if (name.Length == 0 || email.Length == 0 || pass1.Length == 0 || pass2.Length == 0 || DatePickerBirth.SelectedDate == null || ComboRole.SelectedIndex == null)
+            if (name.Length == 0 || email.Length == 0 || pass1.Length == 0 || pass2.Length == 0 || DatePickerBirth.SelectedDate == null || ComboRole.SelectedValue == null)
             {
                 Warn("Заполните все обязательные поля");
                 return;
@@ -55,13 +55,16 @@ namespace OnlineCinema.Pages
                 return;
             }
 
-            if (pass1.Length < 6)
+            // Правила пароля вынесены в PasswordValidator (от 6 символов, латиница, есть цифра)
+            string passError = PasswordValidator.Validate(pass1);
+            if (passError != null)
             {
-                Warn("Пароль должени содержать больше 6 символ");
+                Warn(passError);
                 return;
             }
 
-            if (pass2.Length != pass1.Length)
+            // Сравниваем САМИ пароли, а не их длину
+            if (pass1 != pass2)
             {
                 Warn("Пароли не совпадают");
                 return;
@@ -70,7 +73,7 @@ namespace OnlineCinema.Pages
             DateTime birth = DatePickerBirth.SelectedDate.Value;
             if (birth > DateTime.Today || birth < DateTime.Today.AddYears(-120))
             {
-                Warn("Введите корректнй возраст");
+                Warn("Введите корректную дату рождения");
                 return;
             }
 
@@ -82,7 +85,7 @@ namespace OnlineCinema.Pages
             {
                 if (db.Users.Any(u => u.email == email))
                 {
-                    Warn("Пользователь с таким email уже сущетвует");
+                    Warn("Пользователь с таким email уже существует");
                     return;
                 }
 
@@ -97,8 +100,8 @@ namespace OnlineCinema.Pages
                 };
 
                 //Сохраняем предпочтения пользователя
-                foreach(var genre in db.genres.Where(x => genreIds.Contains(x.id)))user.genres.Add(genre);
-                foreach (var person in db.persons.Where(x => personIds.Contains(x.id)))user.persons.Add(person);
+                foreach (var genre in db.genres.Where(x => genreIds.Contains(x.id))) user.genres.Add(genre);
+                foreach (var person in db.persons.Where(x => personIds.Contains(x.id))) user.persons.Add(person);
 
                 db.Users.Add(user);
                 db.SaveChanges();

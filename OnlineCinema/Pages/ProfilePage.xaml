@@ -9,7 +9,7 @@
       Title="Профиль"
       Loaded="ProfilePage_Loaded"
       TextElement.Foreground="{DynamicResource TextBrush}"
-      Background="{DynamicResource BackgroundBrash}">
+      Background="{DynamicResource BackgroundBrush}">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Width="520" Margin="0,20">
@@ -64,6 +64,8 @@
                     Background="{DynamicResource HeaderBrush}">
                 <StackPanel>
                     <TextBlock Text="Панель администратора" FontSize="18pt" FontWeight="Bold" Margin="0,0,0,12" />
+                    <Button Content="Пользователи" Margin="0,0,0,8"
+                            ToolTip="Список зарегистрированных пользователей" Click="ButtonUsers_Click" />
                     <Button Content="Графики и отчёты" Margin="0,0,0,8"
                             ToolTip="Диаграммы, выгрузка в Word и Excel" Click="ButtonCharts_Click" />
                     <Button Content="Мои фильмы (скоро)" Margin="0,0,0,8"

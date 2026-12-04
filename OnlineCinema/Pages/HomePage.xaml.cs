@@ -31,10 +31,6 @@ namespace OnlineCinema.Pages
 
     public partial class HomePage : Page
     {
-        ///<summary>
-        ///
-        /// </summary>
-
         private bool _loaded;
 
         public HomePage()
@@ -76,8 +72,8 @@ namespace OnlineCinema.Pages
             {
                 IQueryable<movies> query = db.movies.Include(m => m.genres);
 
-                if(text.Length > 0) query = query.Where(m => m.title.Contains(text));
-                if(genreId > 0) query = query.Where(m => m.genres.Any(g  => g.id == genreId));
+                if (text.Length > 0) query = query.Where(m => m.title.Contains(text));
+                if (genreId > 0) query = query.Where(m => m.genres.Any(g => g.id == genreId));
 
                 var cards = query.OrderByDescending(m => m.added_date)
                     .ToList()
@@ -86,7 +82,7 @@ namespace OnlineCinema.Pages
                         Id = m.id,
                         Title = m.title,
                         PosterUrl = m.poster_url,
-                        Info = m.releae_year + " * " + string.Join(", ", m.genres.Select(g => g.name))
+                        Info = m.releae_year + " • " + string.Join(", ", m.genres.Select(g => g.name))
                     }).ToList();
                 MoviesList.ItemsSource = cards;
                 EmptyText.Visibility = cards.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -98,14 +94,14 @@ namespace OnlineCinema.Pages
             int movieId = (int)((FrameworkElement)sender).Tag;
             if (!CurrentUser.IsLoggedIn)
             {
-                MessageBox.Show("Чтобы открыть странницу фильма зайдите или зарегистрируйтесь", "Требуется вход", 
+                MessageBox.Show("Чтобы открыть странницу фильма зайдите или зарегистрируйтесь", "Требуется вход",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService?.Navigate(new Pages.AuthPage());
                 return;
             }
-            //NavigationService.Navigate(new Pages.MoviePage);
+            // Вошедший пользователь открывает страницу фильма: id передаём в конструктор
+            NavigationService?.Navigate(new MoviePage(movieId));
         }
-
 
     }
 }

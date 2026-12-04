@@ -7,7 +7,7 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Вход"
-      Background="{DynamicResource BackgroundBrash}">
+      Background="{DynamicResource BackgroundBrush}">
 
     <Grid>
         <Border Width="380" Padding="28" CornerRadius="10"
